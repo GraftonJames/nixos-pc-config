@@ -3,6 +3,7 @@
 {
 	environment.systemPackages = with pkgs; [
 		firefox
+		tor-browser
 		discord
 		stremio
 		calibre # e-book library and reader
