@@ -1,8 +1,9 @@
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 require("theme")
 
 require("options")
 require("keymaps")
-
-vim.g.mapleader = " "
-vim.g.maplocalleader = " "
-
+require("plugins")
+require("lsp")

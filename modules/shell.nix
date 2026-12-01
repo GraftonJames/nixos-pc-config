@@ -1,4 +1,4 @@
-{ config, lib, pkgs, repo, ... }:
+{ config, lib, pkgs, pkgs-unstable, repo, ... }:
 
 let
 	# `rebuild`: pull, `nh os switch`, then commit and push local changes. Script in scripts/rebuild.sh.
@@ -8,6 +8,15 @@ let
 		runtimeInputs = [ pkgs.git config.programs.nh.package ];
 		runtimeEnv.REPO = repo;
 		text = builtins.readFile ../scripts/rebuild.sh;
+	};
+
+	# Neovim 0.12 from unstable. Plugins are installed by vim.pack (dots/nvim/lua/plugins.lua);
+	# only nvim-treesitter and its compiled parsers come from Nix, so nothing needs a C compiler.
+	neovim = pkgs-unstable.wrapNeovimUnstable pkgs-unstable.neovim-unwrapped {
+		wrapRc = false;
+		plugins = with pkgs-unstable.vimPlugins; [
+			(nvim-treesitter.withPlugins (p: with p; [ haskell nix lua bash markdown markdown_inline vim vimdoc query ]))
+		];
 	};
 in
 {
@@ -58,7 +67,14 @@ in
 
 	environment.systemPackages = with pkgs; [
 		vim
-		neovim # config in dots/nvim
+		neovim # config in dots/nvim, plugins in the let above
+		ripgrep # live grep in neovim
+		fd # file picker in neovim
+		# Haskell fallback toolchain; a project's nix develop / direnv shell takes precedence on PATH
+		ghc
+		cabal-install
+		haskell-language-server
+		hlint
 		nix-output-monitor
 		rsync
 		pciutils

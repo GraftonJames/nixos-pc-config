@@ -5,8 +5,10 @@
 		inputs.nixpkgs.follows = "nixpkgs";
 	};
 	inputs.claude-code.url = "github:sadjow/claude-code-nix";
+	# Only for Neovim 0.12 (vim.pack); everything else stays on the release above.
+	inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-	outputs = {nixpkgs, home-manager, claude-code, ...}:
+	outputs = {nixpkgs, nixpkgs-unstable, home-manager, claude-code, ...}:
 		let
 			# Modules every host gets.
 			commonModules = [
@@ -23,7 +25,10 @@
 			mkHost = { name, repo ? "/home/james/nixos-config", system ? "x86_64-linux"}:
 				nixpkgs.lib.nixosSystem {
 					inherit system;
-					specialArgs = {inherit repo; };
+					specialArgs = {
+						inherit repo;
+						pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
+					};
 					modules = commonModules ++ [
 						(./hosts + "/${name}")
 						{ networking.hostName = name; }
