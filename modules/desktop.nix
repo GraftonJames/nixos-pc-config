@@ -29,7 +29,7 @@ in
 		# Text-mode login screen that starts sway; no X server or GPU needed.
 		services.greetd = {
 			enable = true;
-			settings.default_session.command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --asterisks --remember --cmd sway";
+			settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --asterisks --remember --cmd sway";
 		};
 		# tuigreet --remember stores the last username here; the greeter user needs to own it.
 		systemd.tmpfiles.rules = [ "d /var/cache/tuigreet 0755 greeter greeter - -" ];

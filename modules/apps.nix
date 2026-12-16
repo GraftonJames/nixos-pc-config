@@ -5,7 +5,7 @@
 		firefox
 		tor-browser
 		discord
-		stremio
+		stremio-linux-shell
 		calibre # e-book library and reader
 		foot # $term in dots/sway/config; CPU-rendered, no GPU needed
 		qmk # QMK CLI for building and flashing the Corne's firmware

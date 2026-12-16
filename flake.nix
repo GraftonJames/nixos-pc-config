@@ -1,7 +1,7 @@
 {
-	inputs.nixpkgs.url="github:NixOs/nixpkgs/nixos-25.05";
+	inputs.nixpkgs.url="github:NixOs/nixpkgs/nixos-26.11";
 	inputs.home-manager = {
-		url = "github:nix-community/home-manager/release-25.05";
+		url = "github:nix-community/home-manager/release-26.11";
 		inputs.nixpkgs.follows = "nixpkgs";
 	};
 	inputs.claude-code.url = "github:sadjow/claude-code-nix";

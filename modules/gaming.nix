@@ -13,7 +13,7 @@ let
 			url = "https://github.com/WowUp/WowUp.CF/releases/download/v${version}/WowUp-CF-${version}.AppImage";
 			hash = "sha512-j77hrdC86DHs0jbVWj75JJpwxIcSWmhdU6mFHTesYkxXCJozBNudNA6PN8TDYhi9wdT3IKB8i/xYks5iuVeNXA==";
 		};
-		contents = pkgs.appimageTools.extractType2 { inherit pname version src; };
+		contents = pkgs.appimageTools.extract { inherit pname version src; };
 	in pkgs.appimageTools.wrapType2 {
 		inherit pname version src;
 		# Adds it to fuzzel, with its icon.
