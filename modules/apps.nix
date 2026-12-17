@@ -1,5 +1,21 @@
 { config, lib, pkgs, repo, ... }:
 
+let
+	# Discord 1.0.171 no longer loads the modules nixpkgs stages in ~/.config/discord/<version>/modules
+	# ("Cannot find module 'discord_desktop_core'"). It only uses local modules when build_info.json
+	# sets disableUpdater, and then loads them from localModulesRoot: point that at the store copy.
+	# Drop this once nixpkgs fixes the package.
+	discord = pkgs.discord.override {
+		unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
+			nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
+			postInstall = (old.postInstall or "") + ''
+				info=$out/opt/Discord/resources/build_info.json
+				jq --arg root "$out/opt/Discord/modules" '. + { disableUpdater: true, localModulesRoot: $root }' "$info" > info.tmp
+				mv info.tmp "$info"
+			'';
+		});
+	};
+in
 {
 	environment.systemPackages = with pkgs; [
 		firefox
