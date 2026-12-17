@@ -96,16 +96,16 @@ in
 		"theme/sway.conf".text = swayVars "" role + swayVars "c_" c;
 
 		"theme/foot.ini".text =
-			"[colors]\n"
+			# foot 1.28+: colours live in [colors-dark] (the default theme); cursor= is text then cursor colour.
+			"[colors-dark]\n"
 			+ kv ([
 				[ "background" role.term_bg ]
 				[ "foreground" c.termFg ]
 				[ "selection-background" c.selection ]
 				[ "selection-foreground" role.term_bg ]
 				[ "urls" c.turquoise ]
-			] ++ lib.imap0 (i: v: [ (if i < 8 then "regular${toString i}" else "bright${toString (i - 8)}") v ]) ansi)
-			+ "[cursor]\n"
-			+ kv [ [ "color" "${role.term_bg} ${c.grey62}" ] ];
+				[ "cursor" "${role.term_bg} ${c.grey62}" ]
+			] ++ lib.imap0 (i: v: [ (if i < 8 then "regular${toString i}" else "bright${toString (i - 8)}") v ]) ansi);
 
 		# fuzzel wants RRGGBBAA.
 		"theme/fuzzel.ini".text =
